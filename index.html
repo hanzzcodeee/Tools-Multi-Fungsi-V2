@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tools Multi Fungsi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #222;
+      --primary: #4682b4;
+      --primary-dark: #1a5276;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(0,0,0,.08);
+      --low: #22c55e;
+      --medium: #f59e0b;
+      --high: #ef4444;
+      --ai: #8a2be2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --primary: #60a5fa;
+        --primary-dark: #3b82f6;
+        --low: #16a34a;
+        --medium: #d97706;
+        --high: #dc2626;
+        --ai: #9f7aea;
+      }
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: .25rem;
+      letter-spacing: -.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 i {
+      color: var(--primary);
+      font-size: 1.1em;
+    }
+    p.sub {
+      font-size: .95rem;
+      opacity: .7;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+    }
+    select, input, button, textarea {
+      width: 100%;
+      padding: .85rem 1rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,.1);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 1rem;
+      transition: border .2s, box-shadow .2s;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(70,130,180,.25);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    button:hover {
+      background: var(--primary-dark);
+    }
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0,0,0,.1);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 1.5rem auto;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .result {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .result-item {
+      flex: 1 1 180px;
+      max-width: 220px;
+      text-align: center;
+    }
+    .result-item img, .result-item video {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 0.5rem;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: .5rem;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: .6rem 1.2rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background .3s;
+    }
+    .download-btn:hover {
+      background: var(--primary);
+    }
+    .copyright {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      text-align: center;
+    }
+    .success-message {
+      color: #22c55e;
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 600;
+    }
+    /* Ikon untuk kategori */
+    .category-icon {
+      margin-right: 8px;
+      width: 16px;
+      text-align: center;
+    }
+    /* Ikon untuk hasil */
+    .result-icon {
+      margin-right: 5px;
+    }
+    /* Styling untuk analisis pesan */
+    .analysis-result {
+      width: 100%;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+    .urgency-low {
+      background: rgba(34, 197, 94, 0.1);
+      border-left: 4px solid var(--low);
+    }
+    .urgency-medium {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid var(--medium);
+    }
+    .urgency-high {
+      background: rgba(239, 68, 68, 0.1);
+      border-left: 4px solid var(--high);
+    }
+    .urgency-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .badge-low {
+      background: var(--low);
+      color: white;
+    }
+    .badge-medium {
+      background: var(--medium);
+      color: white;
+    }
+    .badge-high {
+      background: var(--high);
+      color: white;
+    }
+    .analysis-content {
+      line-height: 1.6;
+    }
+    .formatted-output {
+      width: 100%;
+    }
+    .formatted-output h3 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    .formatted-output p {
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .skiplink-result {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(70, 130, 180, 0.1);
+      border-radius: var(--radius);
+    }
+    .skiplink-result a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skiplink-result a:hover {
+      text-decoration: underline;
+    }
+    .nik-error {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    /* Styling untuk hasil pencarian */
+    .search-result {
+      width: 100%;
+      text-align: left;
+    }
+    .search-item {
+      background: rgba(0,0,0,0.05);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .search-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .search-item p {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .search-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+    /* Styling untuk mode selector */
+    .mode-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 0.7rem;
+      background: var(--card);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    /* Styling untuk upload file */
+    .file-upload {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .file-upload input {
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .file-upload-label {
+      display: block;
+      padding: .85rem 1rem;
+      border: 2px dashed rgba(0,0,0,0.2);
+      border-radius: var(--radius);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .file-upload-label:hover {
+      border-color: var(--primary);
+    }
+    .file-upload-label i {
+      margin-right: 8px;
+    }
+    /* Tambahan styling untuk petunjuk */
+    .instructions {
+      background: rgba(70, 130, 180, 0.1);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .instructions summary {
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .instructions ol {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .instructions li {
+      margin-bottom: 0.3rem;
+    }
+    .instructions a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .instructions a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Styling untuk placeholder pilih fitur */
+    .placeholder-message {
+      text-align: center;
+      padding: 2rem;
+      color: rgba(0,0,0,0.5);
+      font-style: italic;
+    }
+    
+    /* Styling khusus untuk opsi MODEL AI */
+    .ai-option {
+      color: var(--ai);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <h1><i class="fas fa-tools"></i> Tools Multi Fungsi</h1>
+  <p class="sub">Alat serbaguna untuk kebutuhan anda</p>
+
+  <div class="card">
+    <select id="feature" onchange="toggleInputs()">
+      <option value="">Pilih Fitur…</option>
+      
+      <!-- Fitur MODEL AI yang baru ditambahkan -->
+      <optgroup label="Artificial Intelligence">
+        <option value="vortex-ai" class="ai-option"><i class="fas fa-brain"></i> MODEL AI (LUAR WEB)</option>
+      </optgroup>
+      
+      <!-- Fitur SEARCH telah dihapus -->
+      <optgroup label="AI Image">
+        <option value="flux"><i class="fas fa-palette"></i> Flux</option>
+        <option value="stabilityai"><i class="fas fa-robot"></i> StabilityAI</option>
+        <option value="stable-diffusion"><i class="fas fa-magic"></i> Stable Diffusion</option>
+        <!-- Face Swap telah dihapus -->
+        <option value="magicstudio"><i class="fas fa-hat-wizard"></i> Magic Studio</option>
+        <option value="polaroid"><i class="fas fa-image"></i> Foto Polaroid</option>
+        <!-- Fitur baru: Image Edit -->
+        <option value="image-edit"><i class="fas fa-edit"></i> Image Edit (LUAR WEB)</option>
+      </optgroup>
+      <optgroup label="AI Tools">
+        <option value="nik-checker"><i class="fas fa-id-card"></i> NIK Checker</option>
+        <option value="ceksholat"><i class="fas fa-mosque"></i> Cek Waktu Sholat</option>
+        <option value="cekcuaca"><i class="fas fa-cloud-sun"></i> Cek Cuaca</option>
+        <option value="cekgempa"><i class="fas fa-mountain"></i> Cek Gempa</option>
+        <option value="ssweb"><i class="fas fa-camera"></i> Screenshot Website</option>
+        <!-- Fitur baru: Source Code Generator -->
+        <option value="source-code-generator"><i class="fas fa-code"></i> SCW (LUAR WEB)</option>
+          <option value="cipher-guard" class="ai-option"><i class="fas fa-shield-alt"></i> Cipher Guard (LUAR WEB)</option>
+      </optgroup>
+      <optgroup label="Downloader">
+        <option value="tiktok-downloader"><i class="fab fa-tiktok"></i> TikTok Downloader (LUAR WEB)</option>
+      </optgroup>
+      <optgroup label="Maker">
+        <option value="brat"><i class="fas fa-gem"></i> Brat Maker</option>
+        <option value="bratvid"><i class="fas fa-gem"></i> BratVid Maker</option>
+        <option value="meme2"><i class="fas fa-gem"></i> Meme Pak Ustadz V2</option>
+         <option value="meme1"><i class="fas fa-gem"></i> Meme Pak Ustadz V1</option>
+        <option value="fakecall"><i class="fas fa-phone"></i> Fake Call Maker</option>
+      </optgroup>
+    </select>
+
+    <div id="dynamic-inputs">
+      <!-- Placeholder awal - KOSONG -->
+    </div>
+    <div id="nik-error" class="nik-error">
+      <i class="fas fa-exclamation-circle"></i> NIK harus 16 digit angka!
+    </div>
+
+    <button onclick="generate()"><i class="fas fa-cogs"></i> Proses</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="copyright">
+  Tools Multi Fungsi I Hanzzcodee
+  </div>
+
+  <script>
+    const apiMap = {
+      // Fitur MODEL AI yang baru ditambahkan
+      'vortex-ai': 'https://vortex-ai-mocha.vercel.app/',
+      'cipher-guard': 'https://cipher-guard-ecru.vercel.app/',
+      
+      // Fitur SEARCH telah dihapus
+      
+      // Fitur lainnya
+      flux: 'https://api.siputzx.my.id/api/ai/flux',
+      stabilityai: 'https://api.siputzx.my.id/api/ai/stabilityai',
+      'stable-diffusion': 'https://api.siputzx.my.id/api/ai/stable-diffusion',
+      // Face Swap telah dihapus
+      magicstudio: 'https://api.siputzx.my.id/api/ai/magicstudio',
+      'nik-checker': 'https://api.siputzx.my.id/api/tools/nik-checker',
+      'tiktok-downloader': 'https://tikdown-tiktok-downloader.vercel.app/',
+      brat: 'https://api.fikmydomainsz.xyz/imagecreator/brat',
+      bratvid: 'https://api.fikmydomainsz.xyz/imagecreator/bratvid',
+      meme2: 'https://api.fikmydomainsz.xyz/imagecreator/pausetard',
+      meme1: 'https://api.zenzxz.my.id/maker/ustadz',
+      'ceksholat': 'https://api.resellergaming.my.id/tools/ceksholat',
+      'cekcuaca': 'https://api.resellergaming.my.id/tools/cekcuaca',
+      'cekgempa': 'https://api.resellergaming.my.id/tools/cekgempa',
+      
+      // Fitur yang tersisa
+      'ssweb': 'https://api.zenzxz.my.id/tools/ssweb',
+      'polaroid': 'https://api.zenzxz.my.id/maker/polaroid',
+      'fakecall': 'https://api.zenzxz.my.id/maker/fakecall',
+      
+      // Fitur baru yang ditambahkan
+      'image-edit': 'https://image-edit-chi.vercel.app/',
+      'source-code-generator': 'https://source-code-generator-gamma.vercel.app/'
+    };
+
+    const inputMap = {
+      // Fitur MODEL AI yang baru ditambahkan
+      'vortex-ai': [],
+      'cipher-guard': [],
+      
+      // Fitur SEARCH telah dihapus
+      
+      // Fitur lainnya
+      'flux': [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...' }],
+      'stabilityai': [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...' }],
+      'stable-diffusion': [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...' }],
+      // Face Swap telah dihapus
+      'magicstudio': [{ id: 'prompt', paramName: 'prompt', placeholder: 'Prompt...', required: true }],
+      'nik-checker': [{ 
+        id: 'nik', 
+        paramName: 'nik', 
+        placeholder: 'Masukkan 16 digit NIK', 
+        required: true, 
+        pattern: /^\d{16}$/, 
+        patternError: 'NIK harus 16 digit angka!' 
+      }],
+      'tiktok-downloader': [],
+      'brat': [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      'bratvid': [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      'meme2': [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      'meme1': [{ id: 'text', paramName: 'text', placeholder: 'Teks...', required: true }],
+      'ceksholat': [
+        { 
+          id: 'kota', 
+          paramName: 'kota', 
+          placeholder: 'Masukkan nama kota...', 
+          required: true
+        }
+      ],
+      'cekcuaca': [
+        { 
+          id: 'kota', 
+          paramName: 'kota', 
+          placeholder: 'Masukkan nama kota...', 
+          required: true
+        }
+      ],
+      'cekgempa': [
+        { 
+          id: 'kota', 
+          paramName: 'kota', 
+          placeholder: 'Cek...', 
+          required: true
+        }
+      ],
+      
+      // Fitur yang tersisa
+      'ssweb': [
+        { 
+          id: 'url', 
+          paramName: 'url', 
+          placeholder: 'URL website...', 
+          required: true
+        }
+      ],
+      'polaroid': [
+        { 
+          id: 'img1', 
+          paramName: 'img1', 
+          placeholder: 'URL Gambar 1...', 
+          required: true
+        },
+        { 
+          id: 'img2', 
+          paramName: 'img2', 
+          placeholder: 'URL Gambar 2...', 
+          required: true
+        }
+      ],
+      'fakecall': [
+        { 
+          id: 'nama', 
+          paramName: 'nama', 
+          placeholder: 'Nama...', 
+          required: true
+        },
+        { 
+          id: 'durasi', 
+          paramName: 'durasi', 
+          placeholder: 'Durasi (detik)...', 
+          required: true
+        },
+        { 
+          id: 'avatar', 
+          paramName: 'avatar', 
+          placeholder: 'URL Avatar...', 
+          required: true
+        }
+      ],
+      
+      // Fitur baru yang ditambahkan
+      'image-edit': [],
+      'source-code-generator': []
+    };
+
+    function toggleInputs() {
+      const feature = document.getElementById('feature').value;
+      const container = document.getElementById('dynamic-inputs');
+      const errorDiv = document.getElementById('nik-error');
+      
+      container.innerHTML = '';
+      errorDiv.style.display = 'none';
+      
+      // Jika tidak ada fitur yang dipilih, biarkan kosong
+      if (!feature) {
+        return;
+      }
+      
+      const rules = inputMap[feature];
+      if (!rules) {
+        const inp = document.createElement('input');
+        inp.type = 'text'; inp.id = 'prompt'; inp.placeholder = 'Masukkan input';
+        container.appendChild(inp); 
+        return;
+      }
+      
+      // Tambahkan petunjuk untuk fitur tertentu
+      if (feature === 'polaroid' || feature === 'fakecall') {
+        const instructions = document.createElement('div');
+        instructions.className = 'instructions';
+        instructions.innerHTML = `
+          <details>
+            <summary><i class="fas fa-question-circle"></i> Cara membuat link foto via Catbox (klik)</summary>
+            <ol>
+              <li><i class="fas fa-globe"></i> Buka <a href="https://catbox.moe" target="_blank">https://catbox.moe</a></li>
+              <li><i class="fas fa-upload"></i> Klik "Select File" → pilih foto (jpeg/png, max 200 MB)</li>
+              <li><i class="fas fa-arrow-up"></i> Klik "Upload"</li>
+              <li><i class="fas fa-copy"></i> Setelah muncul tombol "Copy Link", klik itu</li>
+              <li><i class="fas fa-paste"></i> Tempel link di input di bawah ini</li>
+            </ol>
+          </details>
+        `;
+        container.appendChild(instructions);
+      }
+      
+      rules.forEach(rule => {
+        if (rule.type === 'textarea') {
+          const ta = document.createElement('textarea');
+          ta.id = rule.id;
+          ta.placeholder = rule.placeholder;
+          container.appendChild(ta);
+        } else if (rule.type === 'select') {
+          const s = document.createElement('select'); s.id = rule.id;
+          rule.options.forEach(o => { const opt = document.createElement('option'); opt.value = o; opt.textContent = o; s.appendChild(opt); });
+          container.appendChild(s);
+        } else if (rule.type === 'file') {
+          const fileContainer = document.createElement('div');
+          fileContainer.className = 'file-upload';
+          
+          const label = document.createElement('label');
+          label.className = 'file-upload-label';
+          label.innerHTML = `<i class="fas fa-upload"></i> ${rule.placeholder}`;
+          
+          const input = document.createElement('input');
+          input.type = 'file';
+          input.id = rule.id;
+          input.accept = 'image/*';
+          
+          fileContainer.appendChild(label);
+          fileContainer.appendChild(input);
+          container.appendChild(fileContainer);
+        } else {
+          const i = document.createElement('input');
+          i.type = 'text'; i.id = rule.id; i.placeholder = rule.placeholder;
+          
+          // Tambahkan validasi real-time untuk NIK Checker
+          if (feature === 'nik-checker' && rule.id === 'nik') {
+            i.addEventListener('input', function() {
+              const errorDiv = document.getElementById('nik-error');
+              if (this.value.length > 0 && !/^\d{16}$/.test(this.value)) {
+                errorDiv.style.display = 'block';
+              } else {
+                errorDiv.style.display = 'none';
+              }
+            });
+          }
+          
+          container.appendChild(i);
+        }
+      });
+    }
+
+    function validateInputs(feature, params) {
+      const rules = inputMap[feature];
+      if (!rules) return !!(params.prompt && params.prompt.trim());
+      
+      for (const r of rules) {
+        const v = params[r.id];
+        if (r.required && (!v || !v.trim())) { 
+          alert(`Input '${r.placeholder}' tidak boleh kosong!`); 
+          return false; 
+        }
+        if (r.pattern && !r.pattern.test(v)) { 
+          alert(r.patternError || `Input '${r.placeholder}' tidak valid!`); 
+          return false; 
+        }
+      }
+      return true;
+    }
+
+    function createDownload(url, filename = 'download_' + Date.now()) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function formatSholatResult(data) {
+      return `
+        <div class="formatted-output">
+          <h3><i class="fas fa-mosque"></i> Jadwal Sholat ${data.kota || ''}</h3>
+          <p><strong>Tanggal:</strong> ${data.tanggal || '-'}</p>
+          <p><strong>Imsak:</strong> ${data.imsyak || '-'}</p>
+          <p><strong>Subuh:</strong> ${data.subuh || '-'}</p>
+          <p><strong>Terbit:</strong> ${data.terbit || '-'}</p>
+          <p><strong>Dhuha:</strong> ${data.dhuha || '-'}</p>
+          <p><strong>Dzuhur:</strong> ${data.dzuhur || '-'}</p>
+          <p><strong>Ashar:</strong> ${data.ashar || '-'}</p>
+          <p><strong>Maghrib:</strong> ${data.maghrib || '-'}</p>
+          <p><strong>Isya:</strong> ${data.isya || '-'}</p>
+        </div>
+      `;
+    }
+
+    function formatCuacaResult(data) {
+      return `
+        <div class="formatted-output">
+          <h3><i class="fas fa-cloud-sun"></i> Cuaca ${data.kota || ''}</h3>
+          <p><strong>Suhu:</strong> ${data.suhu || '-'}</p>
+          <p><strong>Deskripsi:</strong> ${data.deskripsi || '-'}</p>
+          <p><strong>Kelembaban:</strong> ${data.kelembaban || '-'}</p>
+          <p><strong>Angin:</strong> ${data.angin || '-'}</p>
+          <p><strong>Tekanan:</strong> ${data.tekanan || '-'}</p>
+          <p><strong>Visibility:</strong> ${data.visibility || '-'}</p>
+          <p><strong>Update:</strong> ${data.update || '-'}</p>
+        </div>
+      `;
+    }
+
+    function formatGempaResult(data) {
+      return `
+        <div class="formatted-output">
+          <h3><i class="fas fa-mountain"></i> Info Gempa ${data.lokasi || ''}</h3>
+          <p><strong>Lokasi:</strong> ${data.lokasi || '-'}</p>
+          <p><strong>Tanggal:</strong> ${data.tanggal || '-'}</p>
+          <p><strong>Waktu:</strong> ${data.waktu || '-'}</p>
+          <p><strong>Magnitude:</strong> ${data.magnitude || '-'}</p>
+          <p><strong>Kedalaman:</strong> ${data.kedalaman || '-'}</p>
+          <p><strong>Koordinat:</strong> ${data.koordinat || '-'}</p>
+          <p><strong>Potensi:</strong> ${data.potensi || '-'}</p>
+        </div>
+      `;
+    }
+
+    async function generate() {
+      const feature = document.getElementById('feature').value;
+      const resultDiv = document.getElementById('result');
+      const btn = document.querySelector('button');
+      
+      if (!feature) { 
+        alert('Pilih fitur dulu!'); 
+        return; 
+      }
+      
+      // Khusus untuk fitur yang langsung redirect ke website luar
+      if (feature === 'vortex-ai' || feature === 'cipher-guard' || feature === 'tiktok-downloader' || feature === 'image-edit' || feature === 'source-code-generator') {
+        window.open(apiMap[feature], '_blank');
+        return;
+      }
+      
+      let params = {};
+      const inputs = document.querySelectorAll('#dynamic-inputs input, #dynamic-inputs select, #dynamic-inputs textarea');
+      
+      inputs.forEach(el => {
+        if (el.type !== 'file') {
+          params[el.id] = el.value;
+        }
+      });
+      
+      if (!validateInputs(feature, params)) return;
+      
+      let url = apiMap[feature];
+      
+      // Untuk fitur lainnya, gunakan parameter normal
+      url += '?' + new URLSearchParams(Object.entries(params)).toString();
+      
+      resultDiv.innerHTML = '<div class="loader"></div><p>Loading...</p>';
+      btn.disabled = true;
+      
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        
+        const ct = res.headers.get('Content-Type') || '';
+        let content = '', mediaUrls = [];
+        
+        if (ct.startsWith('image/') || ct.startsWith('video/')) {
+          // Untuk konten langsung (image/video), tampilkan preview dengan tombol download
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const extension = ct.includes('jpeg') ? 'jpg' : 
+                           ct.includes('png') ? 'png' : 
+                           ct.includes('gif') ? 'gif' : 
+                           ct.includes('mp4') ? 'mp4' : 
+                           ct.includes('webm') ? 'webm' : 'file';
+          
+          content = '<div class="success-message"><i class="fas fa-check-circle"></i> Berhasil dibuat!</div>';
+          
+          // Tampilkan preview dengan tombol download
+          if (ct.startsWith('image/')) {
+            content += `
+              <div class="result-item">
+                <img src="${blobUrl}" alt="Preview">
+                <a class="download-btn" href="#" onclick="createDownload('${blobUrl}', 'hasil_${Date.now()}.${extension}');return false;">
+                  <i class="fas fa-download"></i> Download Gambar
+                </a>
+              </div>
+            `;
+          } else if (ct.startsWith('video/')) {
+            content += `
+              <div class="result-item">
+                <video src="${blobUrl}" controls autoplay loop muted></video>
+                <a class="download-btn" href="#" onclick="createDownload('${blobUrl}', 'hasil_${Date.now()}.${extension}');return false;">
+                  <i class="fas fa-download"></i> Download Video
+                </a>
+              </div>
+            `;
+          }
+        }
+        else if (ct.startsWith('application/json')) {
+          const d = await res.json();
+          
+          // Format hasil berdasarkan fitur
+          if (feature === 'nik-checker') {
+            content = `
+              <div class="formatted-output">
+                <h3><i class="fas fa-id-card"></i> Hasil Pengecekan NIK</h3>
+                <p><strong>NIK:</strong> ${d.nik || '-'}</p>
+                <p><strong>Nama:</strong> ${d.nama || '-'}</p>
+                <p><strong>Tempat Lahir:</strong> ${d.tempatLahir || '-'}</p>
+                <p><strong>Tanggal Lahir:</strong> ${d.tanggalLahir || '-'}</p>
+                <p><strong>Jenis Kelamin:</strong> ${d.jenisKelamin || '-'}</p>
+                <p><strong>Alamat:</strong> ${d.alamat || '-'}</p>
+                <p><strong>RT/RW:</strong> ${d.rtRw || '-'}</p>
+                <p><strong>Kelurahan:</strong> ${d.kelurahan || '-'}</p>
+                <p><strong>Kecamatan:</strong> ${d.kecamatan || '-'}</p>
+                <p><strong>Agama:</strong> ${d.agama || '-'}</p>
+                <p><strong>Status Perkawinan:</strong> ${d.statusPerkawinan || '-'}</p>
+                <p><strong>Pekerjaan:</strong> ${d.pekerjaan || '-'}</p>
+                <p><strong>Kewarganegaraan:</strong> ${d.kewarganegaraan || '-'}</p>
+              </div>
+            `;
+          } else if (feature === 'ceksholat') {
+            content = formatSholatResult(d);
+          } else if (feature === 'cekcuaca') {
+            content = formatCuacaResult(d);
+          } else if (feature === 'cekgempa') {
+            content = formatGempaResult(d);
+          } else if (d.result) {
+            // Untuk fitur yang mengembalikan URL hasil
+            content = `
+              <div class="success-message"><i class="fas fa-check-circle"></i> Berhasil dibuat!</div>
+              <div class="result-item">
+                <img src="${d.result}" alt="Preview">
+                <a class="download-btn" href="${d.result}" download="hasil_${Date.now()}.jpg">
+                  <i class="fas fa-download"></i> Download
+                </a>
+              </div>
+            `;
+          } else {
+            content = `<pre>${JSON.stringify(d, null, 2)}</pre>`;
+          }
+        }
+        else {
+          // Fallback untuk konten teks biasa
+          content = await res.text();
+          content = `<pre>${content}</pre>`;
+        }
+        
+        resultDiv.innerHTML = content;
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = `<p style="color: var(--high);"><i class="fas fa-exclamation-triangle"></i> Error: ${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Inisialisasi
+    // toggleInputs(); // Tidak perlu dipanggil di awal karena sudah ada placeholder
+  </script>
+</body>
+</html>
